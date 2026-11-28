@@ -29,12 +29,12 @@ input,select,textarea{background:#0c0c12;border:1px solid var(--line);border-rad
 <header>
  <div class="brand"><div class="sigil"><span>✦</span></div><div><h1>DIVINOS</h1><div class="sub">REGISTRO DOS VIVOS</div></div></div>
  <div class="actions"><button id="exportAll" class="small">Exportar fichas</button><button id="importBtn" class="small">Importar</button><input id="importFile" type="file" accept="application/json" class="hidden"></div>
-<div id="connectionStatus" class="muted" style="font-size:11px">Conectando...</div>
+<button id="logoutBtn" class="small hidden">Sair</button><div id="connectionStatus" class="muted" style="font-size:11px">Conectando...</div>
 </header>
 <main>
  <div class="topline"><div><div class="eyebrow">Arquivo de personagens</div><h2>Suas fichas</h2></div><button class="primary" id="newChar">＋ Nova ficha</button></div>
  <div class="layout">
-  <aside class="panel sidebar"><div class="sidehead"><h3>Personagens</h3><span class="muted" id="charCount">0</span></div><div class="character-list" id="characterList"><div class="empty">Nenhuma ficha criada ainda.</div></div><p class="footer-note">As fichas ficam salvas na nuvem, vinculadas a este navegador.</p></aside>
+  <aside class="panel sidebar"><div class="sidehead"><h3>Personagens</h3><span class="muted" id="charCount">0</span></div><div class="character-list" id="characterList"><div class="empty">Nenhuma ficha criada ainda.</div></div><p class="footer-note">As fichas ficam salvas na nuvem, vinculadas à sua conta.</p></aside>
   <section class="content" id="workspace">
    <div class="panel" id="welcome"><div class="eyebrow">O mundo aguarda</div><h2>Crie seu personagem.</h2><p class="muted">Monte sua ficha, acompanhe seus recursos e role perícias sem precisar de dados físicos.</p><button class="primary" id="welcomeNew">Criar primeira ficha</button></div>
    <div id="sheet" class="hidden">
@@ -83,15 +83,15 @@ input,select,textarea{background:#0c0c12;border:1px solid var(--line);border-rad
    </div>
   </section>
  </div>
- <div class="footer-note">DIVINOS • Fichas salvas no Firestore. Exporte backups JSON regularmente: o acesso anônimo pode ser perdido se os dados deste navegador forem apagados.</div>
+ <div class="footer-note">DIVINOS • Fichas salvas no Firestore. Exporte backups JSON regularmente: acesse sua conta com e-mail e senha em outros dispositivos.</div>
 </main>
 <div class="modal-back" id="newModal"><div class="modal"><h3>Nova ficha</h3><label for="newName">Nome do personagem</label><input id="newName" placeholder="Ex.: A última esperança"><div class="modal-actions"><button id="cancelNew">Cancelar</button><button class="primary" id="createNew">Criar ficha</button></div></div></div>
 <div class="modal-back" id="abilityModal"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="abilityTitle"><h3 id="abilityTitle">Adicionar habilidade</h3><form id="abilityForm"><label for="abilityName">Nome</label><input id="abilityName" required maxlength="200" placeholder="Ex.: Rajada Carmesim"><label for="abilityDescription" style="margin-top:12px">Descrição</label><textarea id="abilityDescription" class="notes" maxlength="10000" placeholder="O que a habilidade faz..."></textarea><label for="abilityDice" style="margin-top:12px">Dados</label><textarea id="abilityDice" class="notes" maxlength="10000" placeholder="Teste: Poder&#10;Custo: 1d6 de mana + 1d4 de vida&#10;Dano: 2d12 + 1d4"></textarea><div class="modal-actions"><button type="button" id="cancelAbility">Cancelar</button><button class="primary" id="saveAbility" type="submit">Salvar habilidade</button></div></form></div></div><div class="toast" id="toast"></div>
-<div class="modal-back show" id="authOverlay" style="z-index:50"><div class="modal"><h3 id="authTitle">Conectando ao DIVINOS...</h3><p class="muted" id="authMessage">Autenticando e carregando seus personagens.</p><div id="profileForm" class="hidden"><label for="firstName">Nome</label><input id="firstName" autocomplete="given-name" maxlength="80"><label for="lastName" style="margin-top:12px">Sobrenome</label><input id="lastName" autocomplete="family-name" maxlength="80"><div class="modal-actions"><button class="primary" id="saveProfile">Entrar no DIVINOS</button></div></div><div id="authRetry" class="hidden"><button class="primary" id="retryBtn">Tentar novamente</button></div></div></div>
+<div class="modal-back show" id="authOverlay" style="z-index:50"><div class="modal"><h3 id="authTitle">Conectando ao DIVINOS...</h3><p class="muted" id="authMessage">Autenticando e carregando seus personagens.</p><div id="credentialsForm" class="hidden"><form id="loginForm"><label for="loginEmail">E-mail</label><input id="loginEmail" type="email" autocomplete="email" required maxlength="254"><label for="loginPassword" style="margin-top:12px">Senha</label><input id="loginPassword" type="password" autocomplete="current-password" required><p id="loginError" role="alert" style="color:#ff8994;white-space:pre-wrap"></p><div class="modal-actions"><button class="primary" id="loginSubmit">Entrar</button></div></form><div class="actions" style="margin-top:12px"><button id="toggleRegister" type="button" class="small">Criar conta</button><button id="resetPassword" type="button" class="small">Esqueci minha senha</button></div></div><div id="profileForm" class="hidden"><label for="firstName">Nome</label><input id="firstName" autocomplete="given-name" maxlength="80"><label for="lastName" style="margin-top:12px">Sobrenome</label><input id="lastName" autocomplete="family-name" maxlength="80"><div class="modal-actions"><button class="primary" id="saveProfile">Entrar no DIVINOS</button></div></div><div id="authRetry" class="hidden"><button class="primary" id="retryBtn">Tentar novamente</button></div></div></div>
 <div class="modal-back" id="skillModal"><div class="modal"><h3>Adicionar perícia</h3><form id="skillForm"><label for="skillName">Nome da perícia</label><input id="skillName" required maxlength="60" placeholder="Ex.: Medicina"><label for="skillValue" style="margin-top:12px">Valor inicial (5 a 15)</label><input id="skillValue" type="number" min="5" max="15" step="1" required value="15"><div class="modal-actions"><button type="button" id="cancelSkill">Cancelar</button><button class="primary" id="confirmSkill">Salvar perícia</button></div></form></div></div>
 <script type="module">
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js';
-import { getAuth, setPersistence, browserLocalPersistence, onAuthStateChanged, signInAnonymously } from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js';
+import { getAuth, setPersistence, browserLocalPersistence, onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword, EmailAuthProvider, linkWithCredential, sendPasswordResetEmail, signOut } from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js';
 import { getFirestore, doc, getDoc, getDocs, collection, setDoc, deleteDoc, serverTimestamp } from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js';
 const firebaseConfig={apiKey:'AIzaSyCBGq7KjK0m4A_VL6jWczmKf2M_LDUlZNY',authDomain:'divinos-a0e51.firebaseapp.com',projectId:'divinos-a0e51',storageBucket:'divinos-a0e51.firebasestorage.app',messagingSenderId:'329524933905',appId:'1:329524933905:web:229937cd7f24e150f6c8b0',measurementId:'G-6LVRCBQH0F'};
 const app=initializeApp(firebaseConfig), auth=getAuth(app), db=getFirestore(app);
@@ -104,9 +104,9 @@ function charRef(id){if(!playerUid)throw Error('Usuário ainda não autenticado.
 function status(message){el('connectionStatus').textContent=message}
 function errorNotice(error,action='Operação'){console.error(action,error);status('Erro de sincronização');toast(`${action}: não foi possível salvar na nuvem. Tente novamente.`)}
 function queueWrite(character){
-  const id=character.id, snapshot=JSON.parse(JSON.stringify(character));
+  const id=character.id, ref=charRef(character.id), snapshot=JSON.parse(JSON.stringify(character));
   const previous=writeChains.get(id)||Promise.resolve();
-  const job=previous.catch(()=>{}).then(()=>setDoc(charRef(id),snapshot));
+  const job=previous.catch(()=>{}).then(()=>setDoc(ref,snapshot));
   writeChains.set(id,job);
   job.then(()=>{status('Sincronizado com a nuvem')},e=>{errorNotice(e,'Salvamento')});
   return job;
@@ -118,15 +118,18 @@ function persist(c=currentChar()){
 }
 async function settleWrite(id){await(writeChains.get(id)||Promise.resolve())}
 function gate(title,message,mode='loading'){
-  el('authOverlay').classList.add('show');el('authTitle').textContent=title;el('authMessage').textContent=message;
-  el('profileForm').classList.toggle('hidden',mode!=='profile');el('authRetry').classList.toggle('hidden',mode!=='error');
+  document.querySelector('main').inert=true;document.querySelector('header').inert=true;el('authOverlay').classList.add('show');el('authTitle').textContent=title;el('authMessage').textContent=message;
+  el('credentialsForm').classList.toggle('hidden',!['login','register','link'].includes(mode));el('profileForm').classList.toggle('hidden',mode!=='profile');el('authRetry').classList.toggle('hidden',mode!=='error');
 }
-function unlock(){ready=true;el('authOverlay').classList.remove('show');status('Sincronizado com a nuvem');renderList()}
+function unlock(){document.querySelector('main').inert=false;document.querySelector('header').inert=false;ready=true;el('logoutBtn').classList.remove('hidden');el('authOverlay').classList.remove('show');status('Sincronizado com a nuvem');renderList()}
 async function startup(){
   if(authBusy)return;authBusy=true;ready=false;gate('Conectando ao DIVINOS...','Autenticando e carregando suas fichas.');
   try{
     await setPersistence(auth,browserLocalPersistence);
-    const user=auth.currentUser||(await signInAnonymously(auth)).user;
+    await auth.authStateReady();
+    const user=auth.currentUser;
+    if(!user){showCredentials('login');return;}
+    if(user.isAnonymous){showCredentials('link');return;}
     playerUid=user.uid;
     const profile=await getDoc(doc(db,'users',playerUid));
     if(!profile.exists()){
@@ -282,8 +285,30 @@ el('addAbility').onclick=()=>openAbility();el('cancelAbility').onclick=closeAbil
 
 el('saveProfile').onclick=registerProfile;
 el('retryBtn').onclick=startup;
-// Sem trocar de conta anonimamente: o UID persistido no navegador determina a identidade.
-onAuthStateChanged(auth,user=>{if(ready&&user&&playerUid&&user.uid!==playerUid){ready=false;gate('Identidade alterada','Recarregue para acessar os dados da nova sessão.','error')}});
+let credentialMode='login', credentialBusy=false;
+function showCredentials(mode){
+ credentialMode=mode;el('loginError').textContent='';el('loginPassword').value='';
+ const linking=mode==='link', registering=mode==='register';
+ gate(linking?'Proteja suas fichas':registering?'Criar conta':'Entrar no DIVINOS',linking?'Vincule um e-mail novo e uma senha à sua conta anônima para manter seu UID e todas as fichas.':registering?'Crie sua conta para acessar suas fichas em qualquer dispositivo.':'Acesse suas fichas com seu e-mail e senha.',mode);
+ el('loginSubmit').textContent=linking?'Vincular conta':registering?'Criar conta':'Entrar';
+ el('toggleRegister').classList.toggle('hidden',linking);el('resetPassword').classList.toggle('hidden',linking||registering);
+ el('toggleRegister').textContent=registering?'Já tenho conta':'Criar conta';
+ el('loginPassword').autocomplete=mode==='login'?'current-password':'new-password';
+ el('loginPassword').minLength=mode==='login'?0:6;
+}
+function authError(e){const messages={'auth/email-already-in-use':'Este e-mail já está cadastrado. Use outro e-mail para vincular suas fichas.','auth/invalid-credential':'E-mail ou senha incorretos.','auth/weak-password':'Escolha uma senha mais forte (mínimo de 6 caracteres).','auth/invalid-email':'Informe um e-mail válido.','auth/too-many-requests':'Muitas tentativas. Tente novamente mais tarde.','auth/operation-not-allowed':'Ative o provedor E-mail/senha no Firebase Console.','auth/network-request-failed':'Falha de conexão. Verifique sua internet.'};return messages[e.code]||'Não foi possível concluir a operação. Confira os dados e tente novamente.'}
+function credentialLock(value){credentialBusy=value;for(const id of ['loginSubmit','toggleRegister','resetPassword','loginEmail','loginPassword'])el(id).disabled=value;}
+el('toggleRegister').onclick=()=>{if(!credentialBusy)showCredentials(credentialMode==='register'?'login':'register')};
+el('loginForm').onsubmit=async e=>{e.preventDefault();if(credentialBusy)return;const email=el('loginEmail').value.trim(),password=el('loginPassword').value;credentialLock(true);el('loginError').textContent='';try{
+ if(credentialMode==='link'){if(!auth.currentUser?.isAnonymous)throw Error('Sessão alterada');await linkWithCredential(auth.currentUser,EmailAuthProvider.credential(email,password));}
+ else if(credentialMode==='register')await createUserWithEmailAndPassword(auth,email,password);
+ else await signInWithEmailAndPassword(auth,email,password);
+ el('loginPassword').value='';await startup();
+ }catch(e){console.error(e);el('loginError').textContent=authError(e)}finally{credentialLock(false)}};
+el('resetPassword').onclick=async()=>{if(credentialBusy)return;const email=el('loginEmail').value.trim();if(!email||!el('loginEmail').checkValidity()){el('loginError').textContent='Informe seu e-mail primeiro.';return}credentialLock(true);try{await sendPasswordResetEmail(auth,email);el('loginError').textContent='Se houver uma conta para este e-mail, verifique sua caixa de entrada e spam.'}catch(e){el('loginError').textContent=e.code==='auth/user-not-found'?'Se houver uma conta para este e-mail, verifique sua caixa de entrada e spam.':authError(e)}finally{credentialLock(false)}};
+function clearSession(){ready=false;clearTimeout(editTimer);chars=[];current=null;playerUid=null;playerProfile=null;writeChains.clear();el('logoutBtn').classList.add('hidden');el('sheet').classList.add('hidden');el('welcome').classList.remove('hidden');for(const modal of document.querySelectorAll('.modal-back:not(#authOverlay)'))modal.classList.remove('show');renderList();}
+el('logoutBtn').onclick=async()=>{if(!ready||fixing||abilityBusy||skillBusy||authBusy)return;el('logoutBtn').disabled=true;try{clearTimeout(editTimer);if(current)collect();gate('Saindo...','Aguardando o salvamento das fichas.');await Promise.all([...writeChains.values()]);ready=false;await signOut(auth);clearSession();showCredentials('login');status('Desconectado');}catch(e){ready=true;document.querySelector('main').inert=false;document.querySelector('header').inert=false;el('authOverlay').classList.remove('show');toast('Não foi possível sair com segurança. Confira a conexão e tente novamente.')}finally{el('logoutBtn').disabled=false}};
+onAuthStateChanged(auth,user=>{if(ready&&(!user||user.uid!==playerUid)){clearSession();startup();}});
 renderList();startup();
 </script>
 </body>
