@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DIVINOS — Fichas</title>
+<style>
+:root{--bg:#09090d;--panel:#14141c;--panel2:#1b1b26;--line:#30303d;--text:#eeeaf5;--muted:#9994a7;--gold:#d8b56d;--red:#b94c58;--purple:#8c70c7;--green:#78b99b}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#241b32 0,transparent 35%),var(--bg);color:var(--text);font:15px/1.5 Inter,Segoe UI,Arial,sans-serif}
+header{border-bottom:1px solid var(--line);padding:22px clamp(16px,4vw,56px);display:flex;align-items:center;justify-content:space-between;gap:16px;background:#0b0a10dd;position:sticky;top:0;z-index:5;backdrop-filter:blur(12px)}
+.brand{display:flex;align-items:center;gap:13px}.sigil{width:42px;height:42px;border:1px solid var(--gold);display:grid;place-items:center;color:var(--gold);font-size:23px;transform:rotate(45deg);border-radius:9px}.sigil span{transform:rotate(-45deg)}h1{font-size:18px;letter-spacing:.28em;margin:0;color:var(--gold)}.sub{font-size:10px;letter-spacing:.22em;color:var(--muted)}
+button,.button{border:1px solid var(--line);background:var(--panel2);color:var(--text);padding:10px 14px;border-radius:8px;cursor:pointer;font-weight:650;transition:.15s}button:hover,.button:hover{border-color:var(--gold);transform:translateY(-1px)}button.primary{background:var(--gold);color:#17120a;border-color:var(--gold)}button.danger{color:#ff9ba4;border-color:#66323b}button.small{padding:6px 9px;font-size:12px}
+main{max-width:1280px;margin:30px auto;padding:0 18px 60px}.topline{display:flex;justify-content:space-between;align-items:end;gap:15px;margin-bottom:22px}h2{margin:0;font-size:25px;letter-spacing:.03em}.eyebrow{color:var(--gold);font-size:10px;letter-spacing:.2em;text-transform:uppercase}
+.layout{display:grid;grid-template-columns:270px minmax(0,1fr);gap:20px}.panel{background:linear-gradient(145deg,#191822,#111118);border:1px solid var(--line);border-radius:13px;padding:18px;box-shadow:0 12px 35px #0003}.sidebar{align-self:start}.sidehead{display:flex;justify-content:space-between;align-items:center;margin-bottom:13px}.sidehead h3,.section-title{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin:0}.character-list{display:grid;gap:8px}.char-item{padding:11px;border:1px solid transparent;border-radius:8px;background:#ffffff05;cursor:pointer;text-align:left}.char-item.active{border-color:var(--gold);background:#d8b56d12}.char-item strong{display:block}.char-item small{color:var(--muted)}.empty{color:var(--muted);font-size:13px;padding:14px 3px}
+.content{display:grid;gap:16px}.hero{display:flex;justify-content:space-between;gap:16px;align-items:start}.hero h2{font-size:28px}.hero p{color:var(--muted);margin:4px 0}.actions{display:flex;flex-wrap:wrap;gap:7px}
+.resource-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}.resource{background:#0d0d13;border:1px solid var(--line);border-radius:10px;padding:13px}.resource label{display:block;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.13em}.resource .value{font-size:24px;font-weight:750;margin:2px 0 8px}.resource input{width:100%}
+input,select,textarea{background:#0c0c12;border:1px solid var(--line);border-radius:7px;color:var(--text);padding:10px;width:100%;font:inherit;min-width:0}input:focus,select:focus,textarea:focus{outline:1px solid var(--gold);border-color:var(--gold)}label{display:block;color:var(--muted);font-size:12px;margin-bottom:5px}.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.field.full{grid-column:1/-1}
+.skills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:12px}.skill{background:#0d0d13;border:1px solid var(--line);border-radius:9px;padding:10px}.skill label{margin:0 0 6px;color:#c9c2d5}.skill input{text-align:center;font-weight:750;font-size:18px;padding:7px}
+.skillhint{color:var(--muted);font-size:11px;margin-top:9px}.rollbox{display:grid;grid-template-columns:1.1fr 1fr 1fr auto;gap:10px;align-items:end;margin-top:14px}.result{margin-top:14px;padding:14px;border:1px solid var(--line);border-radius:9px;background:#0b0b11;display:none}.result.show{display:block}.result strong{font-size:22px}.success{color:var(--green)}.failure{color:#ff8994}.log{display:grid;gap:7px;margin-top:12px;max-height:230px;overflow:auto}.logitem{display:flex;justify-content:space-between;gap:10px;padding:8px 10px;border-radius:7px;background:#ffffff06;font-size:12px}.logitem small{color:var(--muted)}
+.notes{min-height:95px;resize:vertical}.muted{color:var(--muted)}.footer-note{font-size:11px;color:var(--muted);text-align:center;margin-top:20px}.hidden{display:none!important}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#272333;border:1px solid var(--gold);padding:10px 16px;border-radius:9px;display:none;z-index:10}
+.modal-back{position:fixed;inset:0;background:#000b;display:none;place-items:center;z-index:20;padding:18px}.modal-back.show{display:grid}.modal{width:min(480px,100%);background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:20px}.modal h3{margin:0 0 14px;color:var(--gold)}.modal-actions{display:flex;justify-content:end;gap:8px;margin-top:15px}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.sidebar{order:0}.character-list{grid-template-columns:repeat(2,minmax(0,1fr))}.rollbox{grid-template-columns:1fr 1fr}.rollbox button{grid-column:1/-1}.skills{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){header{padding:14px}.sub{display:none}.resource-grid{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.hero{display:block}.hero .actions{margin-top:12px}.character-list{grid-template-columns:1fr 1fr}.skills{grid-template-columns:1fr 1fr}.rollbox{grid-template-columns:1fr 1fr}}
+ .ability-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}.ability-list{display:grid;gap:9px}.ability-card{background:#0d0d13;border:1px solid var(--line);border-radius:9px;padding:13px;min-width:0}.ability-card h3{color:var(--gold);font-size:16px;margin:0 0 8px;overflow-wrap:anywhere}.ability-card p{white-space:pre-wrap;overflow-wrap:anywhere;margin:5px 0 12px}.ability-card .ability-dice{border-top:1px solid var(--line);padding-top:9px}.ability-card .actions{justify-content:flex-end}.modal{max-height:90vh;overflow:auto}button:disabled{opacity:.5;cursor:not-allowed}
+.fixed-value{display:block;padding:8px 0;color:var(--text);font-weight:650;overflow-wrap:anywhere;white-space:pre-wrap}.skill .fixed-value{text-align:center;font-size:22px;color:var(--gold)}.fixed-value.maximum{font-size:13px;color:var(--muted)}.section-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand"><div class="sigil"><span>✦</span></div><div><h1>DIVINOS</h1><div class="sub">REGISTRO DOS VIVOS</div></div></div>
+ <div class="actions"><button id="exportAll" class="small">Exportar fichas</button><button id="importBtn" class="small">Importar</button><input id="importFile" type="file" accept="application/json" class="hidden"></div>
+<div id="connectionStatus" class="muted" style="font-size:11px">Conectando...</div>
+</header>
+<main>
+ <div class="topline"><div><div class="eyebrow">Arquivo de personagens</div><h2>Suas fichas</h2></div><button class="primary" id="newChar">＋ Nova ficha</button></div>
+ <div class="layout">
+  <aside class="panel sidebar"><div class="sidehead"><h3>Personagens</h3><span class="muted" id="charCount">0</span></div><div class="character-list" id="characterList"><div class="empty">Nenhuma ficha criada ainda.</div></div><p class="footer-note">As fichas ficam salvas na nuvem, vinculadas a este navegador.</p></aside>
+  <section class="content" id="workspace">
+   <div class="panel" id="welcome"><div class="eyebrow">O mundo aguarda</div><h2>Crie seu personagem.</h2><p class="muted">Monte sua ficha, acompanhe seus recursos e role perícias sem precisar de dados físicos.</p><button class="primary" id="welcomeNew">Criar primeira ficha</button></div>
+   <div id="sheet" class="hidden">
+    <div class="panel">
+     <div class="hero"><div><div class="eyebrow">Ficha de personagem</div><h2 id="displayName">Personagem</h2><p id="displayMeta">Jogador • Trilha</p></div><div class="actions"><button id="saveBtn" class="primary">Salvar ficha</button><button id="editSheet" class="small hidden">Editar ficha</button><button id="duplicateBtn">Duplicar</button><button id="deleteBtn" class="danger">Excluir</button></div></div>
+     <div class="form-grid" style="margin-top:18px">
+      <div class="field"><label for="charName">Nome do personagem</label><input id="charName" placeholder="Nome"></div>
+      <div class="field"><label for="playerName">Nome do jogador</label><input id="playerName" placeholder="Jogador"></div>
+      <div class="field"><label for="trail">Classe / trilha</label><input id="trail" placeholder="Ex.: Sobrevivente, Arauto..."></div>
+      <div class="field"><label for="deity">Afinidade divina</label><input id="deity" placeholder="Ex.: Esperança"></div>
+     </div>
+     <div class="resource-grid">
+      <div class="resource"><label>Vida atual / máxima</label><div class="value"><input id="hp" type="number" min="0" value="0" aria-label="Vida atual"></div><input id="hpMax" type="number" min="0" placeholder="Máxima"></div>
+      <div class="resource"><label>Sanidade atual / máxima</label><div class="value"><input id="san" type="number" min="0" value="0" aria-label="Sanidade atual"></div><input id="sanMax" type="number" min="0" placeholder="Máxima"></div>
+      <div class="resource"><label>Mana atual / máxima</label><div class="value"><input id="mana" type="number" min="0" value="0" aria-label="Mana atual"></div><input id="manaMax" type="number" min="0" placeholder="Máxima"></div>
+     </div>
+     <div class="actions" style="margin-top:12px"><button class="small" id="rollStats">Rolar atributos iniciais</button><span class="muted" style="font-size:11px;align-self:center">Vida: 1d20+10 • Sanidade: 1d20+20 • Mana: 1d10+1d20</span></div>
+    </div>
+    <div class="panel">
+     <div class="section-heading"><div class="section-title">Perícias</div><div class="actions"><button id="editSkills" class="small hidden">Editar perícias</button><button id="saveSkills" class="small primary">Salvar perícias</button></div></div><div class="skills" id="skillsGrid"></div>
+     <div class="skillhint">Todas começam em 15. Na criação, distribua 35 pontos reduzindo os valores. O intervalo permitido é de 5 a 15. Quanto menor o valor, melhor a perícia.</div>
+     <div class="actions" style="margin-top:12px;align-items:center"><span id="pointsLeft" class="muted">Pontos distribuídos: 0 / 35</span><button class="small" id="resetSkills">Redefinir perícias</button></div>
+    </div>
+    <div class="panel">
+     <div class="section-title">Rolagem de perícia</div>
+     <div class="rollbox">
+      <div><label for="rollSkill">Perícia</label><select id="rollSkill"></select></div>
+      <div><label for="rollModifier">Modificador no alvo</label><input id="rollModifier" type="number" value="0"></div>
+      <div><label for="rollMode">Tipo de rolagem</label><select id="rollMode"><option value="normal">Normal (1d20)</option><option value="adv">Vantagem (2d20, maior)</option><option value="dis">Desvantagem (2d20, menor)</option></select></div>
+      <button class="primary" id="rollBtn">Rolar 1d20</button>
+     </div>
+     <div style="margin-top:12px"><label for="rollNote">Contexto (opcional)</label><input id="rollNote" placeholder="Ex.: atacar o guardião, investigar a sala..."></div>
+     <div class="result" id="rollResult" aria-live="polite"></div>
+     <div class="section-title" style="margin-top:20px">Rolagem dupla</div>
+     <p class="muted" style="font-size:12px;margin:5px 0 10px">Escolha duas perícias. O teste usa como base a perícia mais difícil (maior valor). A regra do livro concede vantagem de 1 ponto a cada 5 pontos na outra perícia; aqui o bônus é calculado pelos pontos investidos nela (15 − valor), como interpretação prática da regra.</p>
+     <div class="rollbox">
+      <div><label for="doubleA">Primeira perícia</label><select id="doubleA"></select></div>
+      <div><label for="doubleB">Segunda perícia</label><select id="doubleB"></select></div>
+      <div><label>Alvo calculado</label><input id="doubleTarget" readonly value="—"></div>
+      <button id="doubleRoll" class="primary">Rolar teste duplo</button>
+     </div>
+     <div class="result" id="doubleResult" aria-live="polite"></div>
+     <div class="section-title" style="margin-top:20px">Histórico de rolagens</div><div id="rollLog" class="log"><div class="empty">As rolagens aparecerão aqui.</div></div>
+    </div>
+    <div class="panel"><div class="section-title">Habilidades, equipamentos e anotações</div><div class="form-grid" style="margin-top:12px"><div class="field full"><div class="ability-head"><label style="margin:0">Feitiços e habilidades</label><button type="button" class="primary small" id="addAbility">＋ Adicionar habilidade</button></div><div id="abilityList" class="ability-list"></div><div id="legacyAbilityBox" class="hidden" style="margin-top:12px"><label for="abilities">Habilidades antigas (texto original)</label><textarea id="abilities" class="notes"></textarea></div></div><div class="field full"><label for="equipment">Armas e equipamentos</label><textarea id="equipment" class="notes" placeholder="Armas, itens, munição..."></textarea></div><div class="field full"><label for="notes">Anotações</label><textarea id="notes" class="notes" placeholder="História, condições, pistas, objetivos..."></textarea></div></div></div>
+   </div>
+  </section>
+ </div>
+ <div class="footer-note">DIVINOS • Fichas salvas no Firestore. Exporte backups JSON regularmente: o acesso anônimo pode ser perdido se os dados deste navegador forem apagados.</div>
+</main>
+<div class="modal-back" id="newModal"><div class="modal"><h3>Nova ficha</h3><label for="newName">Nome do personagem</label><input id="newName" placeholder="Ex.: A última esperança"><div class="modal-actions"><button id="cancelNew">Cancelar</button><button class="primary" id="createNew">Criar ficha</button></div></div></div>
+<div class="modal-back" id="abilityModal"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="abilityTitle"><h3 id="abilityTitle">Adicionar habilidade</h3><form id="abilityForm"><label for="abilityName">Nome</label><input id="abilityName" required maxlength="200" placeholder="Ex.: Rajada Carmesim"><label for="abilityDescription" style="margin-top:12px">Descrição</label><textarea id="abilityDescription" class="notes" maxlength="10000" placeholder="O que a habilidade faz..."></textarea><label for="abilityDice" style="margin-top:12px">Dados</label><textarea id="abilityDice" class="notes" maxlength="10000" placeholder="Teste: Poder&#10;Custo: 1d6 de mana + 1d4 de vida&#10;Dano: 2d12 + 1d4"></textarea><div class="modal-actions"><button type="button" id="cancelAbility">Cancelar</button><button class="primary" id="saveAbility" type="submit">Salvar habilidade</button></div></form></div></div><div class="toast" id="toast"></div>
+<div class="modal-back show" id="authOverlay" style="z-index:50"><div class="modal"><h3 id="authTitle">Conectando ao DIVINOS...</h3><p class="muted" id="authMessage">Autenticando e carregando seus personagens.</p><div id="profileForm" class="hidden"><label for="firstName">Nome</label><input id="firstName" autocomplete="given-name" maxlength="80"><label for="lastName" style="margin-top:12px">Sobrenome</label><input id="lastName" autocomplete="family-name" maxlength="80"><div class="modal-actions"><button class="primary" id="saveProfile">Entrar no DIVINOS</button></div></div><div id="authRetry" class="hidden"><button class="primary" id="retryBtn">Tentar novamente</button></div></div></div>
+<script type="module">
+import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js';
+import { getAuth, setPersistence, browserLocalPersistence, onAuthStateChanged, signInAnonymously } from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js';
+import { getFirestore, doc, getDoc, getDocs, collection, setDoc, deleteDoc, serverTimestamp } from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js';
+const firebaseConfig={apiKey:'AIzaSyCBGq7KjK0m4A_VL6jWczmKf2M_LDUlZNY',authDomain:'divinos-a0e51.firebaseapp.com',projectId:'divinos-a0e51',storageBucket:'divinos-a0e51.firebasestorage.app',messagingSenderId:'329524933905',appId:'1:329524933905:web:229937cd7f24e150f6c8b0',measurementId:'G-6LVRCBQH0F'};
+const app=initializeApp(firebaseConfig), auth=getAuth(app), db=getFirestore(app);
+const SKILLS=['Poder','Divino','Intuição','Agilidade','Inteligência','Força','Armas','Sorte','Social'];
+// O armazenamento local antigo é intocado; nenhum dado é migrado sem importação explícita.
+const KEY='divinos_fichas_v1';
+let chars=[],current=null,playerUid=null,playerProfile=null,ready=false,authBusy=false;
+const writeChains=new Map();
+function charRef(id){if(!playerUid)throw Error('Usuário ainda não autenticado.');return doc(db,'users',playerUid,'characters',id)}
+function status(message){el('connectionStatus').textContent=message}
+function errorNotice(error,action='Operação'){console.error(action,error);status('Erro de sincronização');toast(`${action}: não foi possível salvar na nuvem. Tente novamente.`)}
+function queueWrite(character){
+  const id=character.id, snapshot=JSON.parse(JSON.stringify(character));
+  const previous=writeChains.get(id)||Promise.resolve();
+  const job=previous.catch(()=>{}).then(()=>setDoc(charRef(id),snapshot));
+  writeChains.set(id,job);
+  job.then(()=>{status('Sincronizado com a nuvem')},e=>{errorNotice(e,'Salvamento')});
+  return job;
+}
+function persist(c=currentChar()){
+  renderList();
+  if(!ready||!c)return Promise.resolve();
+  const job=queueWrite(c);job.catch(()=>{});return job;
+}
+async function settleWrite(id){await(writeChains.get(id)||Promise.resolve())}
+function gate(title,message,mode='loading'){
+  el('authOverlay').classList.add('show');el('authTitle').textContent=title;el('authMessage').textContent=message;
+  el('profileForm').classList.toggle('hidden',mode!=='profile');el('authRetry').classList.toggle('hidden',mode!=='error');
+}
+function unlock(){ready=true;el('authOverlay').classList.remove('show');status('Sincronizado com a nuvem');renderList()}
+async function startup(){
+  if(authBusy)return;authBusy=true;ready=false;gate('Conectando ao DIVINOS...','Autenticando e carregando suas fichas.');
+  try{
+    await setPersistence(auth,browserLocalPersistence);
+    const user=auth.currentUser||(await signInAnonymously(auth)).user;
+    playerUid=user.uid;
+    const profile=await getDoc(doc(db,'users',playerUid));
+    if(!profile.exists()){
+      gate('Seu primeiro acesso','Informe seu nome e sobrenome para criar seu perfil.','profile');
+      el('saveProfile').disabled=false;return;
+    }
+    playerProfile=profile.data();await loadCharacters();unlock();
+  }catch(e){console.error(e);gate('Não foi possível conectar','Verifique sua internet, a configuração do Firebase e as regras do Firestore.','error');status('Falha na conexão')}
+  finally{authBusy=false}
+}
+async function loadCharacters(){
+  const snapshot=await getDocs(collection(db,'users',playerUid,'characters'));
+  chars=snapshot.docs.map(d=>({...d.data(),id:d.id}));current=null;
+  el('sheet').classList.add('hidden');el('welcome').classList.remove('hidden');renderList();
+}
+async function registerProfile(){
+ const first=el('firstName').value.trim(),last=el('lastName').value.trim();
+ if(!first||!last){toast('Informe nome e sobrenome.');return}
+ const button=el('saveProfile');button.disabled=true;
+ try{
+   const ref=doc(db,'users',playerUid),existing=await getDoc(ref);
+   if(!existing.exists())await setDoc(ref,{first,last,name:`${first} ${last}`,createdAt:serverTimestamp(),updatedAt:serverTimestamp()});
+   playerProfile={first,last,name:`${first} ${last}`};await loadCharacters();unlock();
+ }catch(e){errorNotice(e,'Cadastro');button.disabled=false;toast('Erro ao cadastrar. Confira a conexão e tente novamente.')}
+}
+function uid(){return 'c'+Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
+function fresh(name='Novo personagem'){return {sheetFixed:false,skillsFixed:false,id:uid(),name,player:'',trail:'',deity:'',hp:0,hpMax:'',san:0,sanMax:'',mana:0,manaMax:'',skills:Object.fromEntries(SKILLS.map(s=>[s,15])),abilities:'',abilityCards:[],equipment:'',notes:'',log:[]}}
+function die(n){return Math.floor(Math.random()*n)+1}
+function sumDice(n,count=1){let a=Array.from({length:count},()=>die(n));return {a,total:a.reduce((x,y)=>x+y,0)}}
+function toast(s){let t=document.getElementById('toast');t.textContent=s;t.style.display='block';setTimeout(()=>t.style.display='none',2200)}
+function el(id){return document.getElementById(id)}
+function renderList(){let box=el('characterList');el('charCount').textContent=chars.length;if(!chars.length){box.innerHTML='<div class="empty">Nenhuma ficha criada ainda.</div>';return}box.innerHTML='';chars.forEach(c=>{let b=document.createElement('button');b.className='char-item'+(c.id===current?' active':'');b.innerHTML=`<strong>${esc(c.name||'Sem nome')}</strong><small>${esc(c.player||'Jogador não definido')}</small>`;b.onclick=()=>openChar(c.id);box.append(b)})}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function buildSkills(){let g=el('skillsGrid');g.innerHTML='';SKILLS.forEach(s=>{let d=document.createElement('div');d.className='skill';d.innerHTML=`<label>${s}</label><input type="number" min="5" max="15" step="1" data-skill="${s}" value="15">`;g.append(d)});['rollSkill','doubleA','doubleB'].forEach(id=>{el(id).innerHTML=SKILLS.map(s=>`<option>${s}</option>`).join('')});g.querySelectorAll('input').forEach(i=>i.addEventListener('input',()=>{updatePoints();updateDoubleTarget();syncName()}))}
+function openChar(id){if(fixing)return;clearTimeout(editTimer);if(current&&current!==id)collect();current=id;let c=chars.find(x=>x.id===id);if(!c)return;el('welcome').classList.add('hidden');el('sheet').classList.remove('hidden');buildSkills();set('charName',c.name);set('playerName',c.player);set('trail',c.trail);set('deity',c.deity);set('hp',c.hp);set('hpMax',c.hpMax);set('san',c.san);set('sanMax',c.sanMax);set('mana',c.mana);set('manaMax',c.manaMax);SKILLS.forEach(s=>document.querySelector(`[data-skill="${s}"]`).value=c.skills?.[s]??15);set('abilities',c.abilities);el('legacyAbilityBox').classList.toggle('hidden',!c.abilities);renderAbilities(c);set('equipment',c.equipment);set('notes',c.notes);renderLog(c);updatePoints();syncName();renderList();applyFixed(c);el('rollResult').classList.remove('show');el('doubleResult').classList.remove('show')}
+function set(id,v){el(id).value=v??''}
+function currentChar(){return chars.find(x=>x.id===current)}
+function collect(){let c=currentChar();if(!c)return; c.name=el('charName').value.trim()||'Sem nome';c.player=el('playerName').value;c.trail=el('trail').value;c.deity=el('deity').value;['hp','hpMax','san','sanMax','mana','manaMax','abilities','equipment','notes'].forEach(k=>c[k]=el(k).value);c.skills={};SKILLS.forEach(s=>c.skills[s]=Math.max(5,Math.min(15,Number(document.querySelector(`[data-skill="${s}"]`).value)||15)));persist();syncName()}
+function updatePoints(){let used=0;SKILLS.forEach(s=>{let i=document.querySelector(`[data-skill="${s}"]`);if(i){let v=Math.max(5,Math.min(15,Number(i.value)||15));used+=15-v}});el('pointsLeft').textContent=`Pontos distribuídos: ${used} / 35 ${used>35?'— passou do limite!':''}`;el('pointsLeft').style.color=used>35?'#ff8994':'var(--muted)'}
+function syncName(){let n=el('charName').value||'Personagem';el('displayName').textContent=n;el('displayMeta').textContent=[el('playerName').value||'Jogador',el('trail').value||'Sem trilha',el('deity').value].filter(Boolean).join(' • ')}
+function renderLog(c){let box=el('rollLog');box.innerHTML='';if(!c.log?.length){box.innerHTML='<div class="empty">As rolagens aparecerão aqui.</div>';return}c.log.slice().reverse().forEach(r=>{let d=document.createElement('div');d.className='logitem';d.innerHTML=`<span><b>${esc(r.label)}</b><br><small>${esc(r.note||'Sem contexto')} • alvo ${r.target}</small></span><span class="${r.ok?'success':'failure'}"><b>${r.rolls.join(' / ')}</b><br><small>${r.ok?'Sucesso':'Falha'}</small></span>`;box.append(d)})}
+function logRoll(label,target,rolls,ok,note){let c=currentChar();c.log=c.log||[];c.log.push({label,target,rolls,ok,note,time:Date.now()});if(c.log.length>50)c.log.shift();persist();renderLog(c)}
+function showResult(id,html){el(id).innerHTML=html;el(id).classList.add('show')}
+function rollSingle(){collect();let s=el('rollSkill').value,c=currentChar(),base=Number(c.skills[s]??15),mod=Number(el('rollModifier').value)||0,target=base-mod,mode=el('rollMode').value;let rolls=mode==='normal'?[die(20)]:[die(20),die(20)];let result=mode==='adv'?Math.max(...rolls):mode==='dis'?Math.min(...rolls):rolls[0];let ok=result>=target,note=el('rollNote').value;showResult('rollResult',`<div class="${ok?'success':'failure'}"><strong>${result} — ${ok?'SUCESSO':'FALHA'}</strong></div><div>Perícia: <b>${s}</b> • alvo: <b>${target}</b> • dado(s): ${rolls.join(' e ')}</div>`);logRoll(s,target,rolls,ok,note)}
+function updateDoubleTarget(){let a=el('doubleA').value,b=el('doubleB').value;if(!a||!b||!currentChar())return;let c=currentChar(),va=Number(document.querySelector(`[data-skill="${a}"]`)?.value??c.skills[a]??15),vb=Number(document.querySelector(`[data-skill="${b}"]`)?.value??c.skills[b]??15);let hard=Math.max(va,vb),easy=va>=vb?b:a;let invested=15-Number(document.querySelector(`[data-skill="${easy}"]`)?.value??c.skills[easy]??15),bonus=Math.floor(invested/5);el('doubleTarget').value=`${hard} − ${bonus} = ${hard-bonus}`;el('doubleRoll').dataset.target=hard-bonus;el('doubleRoll').dataset.skills=`${a} + ${b}`}
+function rollDouble(){collect();updateDoubleTarget();let a=el('doubleA').value,b=el('doubleB').value,target=Number(el('doubleRoll').dataset.target),r=die(20),ok=r>=target;showResult('doubleResult',`<div class="${ok?'success':'failure'}"><strong>${r} — ${ok?'SUCESSO':'FALHA'}</strong></div><div>Teste: <b>${a} + ${b}</b> • alvo final: <b>${target}</b></div>`);logRoll(`${a} + ${b}`,target,[r],ok,'Rolagem dupla')}
+const sheetFields=['charName','playerName','trail','deity','hpMax','sanMax','manaMax'];
+function fixedField(input,fixed,maximum=false){
+ let display=input.nextElementSibling;
+ if(!display||!display.classList.contains('fixed-value')){display=document.createElement('span');display.className='fixed-value'+(maximum?' maximum':'');input.after(display)}
+ display.textContent=(maximum?'Máximo: ':'')+(input.value|| (maximum?'—':'Não informado'));
+ input.classList.toggle('hidden',fixed);input.readOnly=fixed;display.classList.toggle('hidden',!fixed);
+}
+function applyFixed(c){
+ const a=c.sheetFixed!==false,b=c.skillsFixed!==false;
+ sheetFields.forEach(id=>fixedField(el(id),a,id.endsWith('Max')));
+ document.querySelectorAll('#skillsGrid input').forEach(input=>fixedField(input,b));
+ for(const id of ['saveBtn','rollStats'])el(id).classList.toggle('hidden',a);
+ el('editSheet').classList.toggle('hidden',!a);
+ for(const id of ['saveSkills','resetSkills'])el(id).classList.toggle('hidden',b);
+ el('editSkills').classList.toggle('hidden',!b);
+}
+let fixing=false;
+async function fixSection(key){
+ const c=currentChar();if(!c||fixing)return;fixing=true;clearTimeout(editTimer);
+ const previous=c[key];const controls=['saveBtn','saveSkills','editSheet','editSkills'].map(el);controls.forEach(b=>b.disabled=true);
+ try{collect();c[key]=true;applyFixed(c);await persist(c);toast(key==='sheetFixed'?'Ficha salva na nuvem.':'Perícias salvas na nuvem.');}
+ catch(e){c[key]=previous;if(current===c.id)applyFixed(c);errorNotice(e,'Salvamento');}
+ finally{fixing=false;controls.forEach(b=>b.disabled=false)}
+}
+async function save(){await fixSection('sheetFixed')}
+el('saveSkills').onclick=()=>fixSection('skillsFixed');
+el('editSheet').onclick=()=>{if(fixing||!currentChar())return;currentChar().sheetFixed=false;applyFixed(currentChar());persist()};
+el('editSkills').onclick=()=>{if(fixing||!currentChar())return;currentChar().skillsFixed=false;applyFixed(currentChar());persist()};
+
+function newOpen(){el('newModal').classList.add('show');el('newName').value='';el('newName').focus()}
+async function create(){
+ const b=el('createNew');b.disabled=true;
+ try{let c=fresh(el('newName').value.trim()||'Novo personagem');c.player=playerProfile?.name||'';
+ await queueWrite(c);chars.push(c);el('newModal').classList.remove('show');openChar(c.id);toast('Ficha criada na nuvem!')}
+ catch(e){errorNotice(e,'Criação da ficha')}finally{b.disabled=false}
+}
+async function del(){
+ let c=currentChar();if(!c||!confirm(`Excluir a ficha "${c.name}"? Essa ação não pode ser desfeita.`))return;
+ const id=c.id,b=el('deleteBtn');b.disabled=true;
+ try{await settleWrite(id);await deleteDoc(charRef(id));chars=chars.filter(x=>x.id!==id);current=null;renderList();el('sheet').classList.add('hidden');el('welcome').classList.remove('hidden');toast('Ficha excluída da nuvem.')}
+ catch(e){errorNotice(e,'Exclusão')}finally{b.disabled=false}
+}
+async function duplicate(){collect();let c=JSON.parse(JSON.stringify(currentChar()));c.id=uid();c.name+=' (cópia)';c.log=[];
+ const b=el('duplicateBtn');b.disabled=true;
+ try{await queueWrite(c);chars.push(c);openChar(c.id);toast('Ficha duplicada na nuvem.')}
+ catch(e){errorNotice(e,'Duplicação')}finally{b.disabled=false}
+}
+function resetSkills(){SKILLS.forEach(s=>document.querySelector(`[data-skill="${s}"]`).value=15);updatePoints();updateDoubleTarget();collect()}
+function stats(){let hp=sumDice(20),san=sumDice(20),m1=die(10),m2=die(20);set('hp',hp.total+10);set('hpMax',hp.total+10);set('san',san.total+20);set('sanMax',san.total+20);set('mana',m1+m2);set('manaMax',m1+m2);collect();toast(`Atributos rolados: Vida ${hp.total+10}, Sanidade ${san.total+20}, Mana ${m1+m2}.`)}
+function exportData(){collect();let blob=new Blob([JSON.stringify(chars,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='divinos-backup.json';a.click();URL.revokeObjectURL(url)}
+async function importData(file){
+ let data;
+ try{data=JSON.parse(await file.text())}catch{alert('Arquivo JSON inválido.');return}
+ if(!Array.isArray(data)||!data.length||data.some(c=>!c||typeof c!=='object'||Array.isArray(c)||typeof c.id!=='string'||!c.id.trim())){
+   alert('Formato inválido. Use o JSON exportado pelo DIVINOS.');return;
+ }
+ if(!confirm(`Importar ${data.length} ficha(s) para sua conta? As fichas atuais serão preservadas; cada importada receberá um novo ID.`))return;
+ collect();let imported=0,failed=0;
+ status('Importando fichas...');
+ for(const entry of data){
+   const c=fresh(typeof entry.name==='string'?entry.name:'Personagem importado');
+   for(const k of ['player','trail','deity','hp','hpMax','san','sanMax','mana','manaMax','abilities','equipment','notes']){
+     if(['abilities','equipment','notes','player','trail','deity'].includes(k))c[k]=typeof entry[k]==='string'?entry[k]:'';
+     else c[k]=(typeof entry[k]==='string'||typeof entry[k]==='number')?entry[k]:'';
+   }
+   c.sheetFixed=entry.sheetFixed!==false;c.skillsFixed=entry.skillsFixed!==false;
+   c.abilityCards=normalizeAbilities(entry.abilityCards);
+   if(entry.skills&&typeof entry.skills==='object')for(const s of SKILLS){
+     const v=Number(entry.skills[s]);c.skills[s]=Number.isFinite(v)?Math.max(5,Math.min(15,Math.round(v))):15;
+   }
+   c.log=Array.isArray(entry.log)?entry.log.filter(r=>r&&typeof r==='object'&&typeof r.label==='string'&&Array.isArray(r.rolls)).slice(-50).map(r=>({label:String(r.label).slice(0,200),target:Number(r.target)||15,rolls:r.rolls.filter(x=>Number.isFinite(Number(x))).map(Number).slice(0,4),ok:!!r.ok,note:String(r.note||'').slice(0,500),time:Number(r.time)||Date.now()})):[];
+   try{await queueWrite(c);chars.push(c);imported++}catch{failed++}
+ }
+ renderList();if(imported)openChar(chars[chars.length-1].id);
+ alert(`Importação concluída: ${imported} ficha(s) salva(s) na nuvem; ${failed} falha(s).`);
+}
+// Salva alterações também durante digitação; exportar nunca depende de migração de dados locais.
+let editTimer;
+function scheduleEdit(){clearTimeout(editTimer);editTimer=setTimeout(()=>{if(ready&&current)collect()},650)}
+['charName','playerName','trail','deity','hp','hpMax','san','sanMax','mana','manaMax','abilities','equipment','notes'].forEach(id=>el(id).addEventListener('input',scheduleEdit));
+el('skillsGrid').addEventListener('input',scheduleEdit);
+['charName','playerName','trail','deity','hp','hpMax','san','sanMax','mana','manaMax','abilities','equipment','notes'].forEach(id=>el(id).addEventListener('change',()=>{collect();syncName()}));
+el('newChar').onclick=newOpen;el('welcomeNew').onclick=newOpen;el('cancelNew').onclick=()=>el('newModal').classList.remove('show');el('createNew').onclick=create;el('saveBtn').onclick=save;el('deleteBtn').onclick=del;el('duplicateBtn').onclick=duplicate;el('resetSkills').onclick=resetSkills;el('rollStats').onclick=stats;el('rollBtn').onclick=rollSingle;el('doubleRoll').onclick=rollDouble;el('doubleA').onchange=updateDoubleTarget;el('doubleB').onchange=updateDoubleTarget;el('exportAll').onclick=exportData;el('importBtn').onclick=()=>el('importFile').click();el('importFile').onchange=e=>{if(e.target.files[0])importData(e.target.files[0]);e.target.value=''};
+
+function normalizeAbilities(items){return Array.isArray(items)?items.filter(a=>a&&typeof a.name==='string'&&a.name.trim()).map(a=>({id:typeof a.id==='string'?a.id:uid(),name:a.name.slice(0,200),description:typeof a.description==='string'?a.description.slice(0,10000):'',dice:typeof a.dice==='string'?a.dice.slice(0,10000):''})):[]}
+let abilityEdit=null,abilityOwner=null,abilityBusy=false;
+function renderAbilities(c){
+ const list=el('abilityList');list.replaceChildren();const items=normalizeAbilities(c.abilityCards);
+ if(!items.length){const empty=document.createElement('div');empty.className='empty';empty.textContent='Nenhuma habilidade adicionada.';list.append(empty);return}
+ items.forEach((a,i)=>{const card=document.createElement('article');card.className='ability-card';const title=document.createElement('h3');title.textContent=a.name;const desc=document.createElement('p');desc.textContent=a.description||'Sem descrição.';const dice=document.createElement('p');dice.className='ability-dice';const label=document.createElement('strong');label.textContent='Dados, custo e dano/efeito';dice.append(label,document.createElement('br'),document.createTextNode(a.dice||'Não informado.'));const actions=document.createElement('div');actions.className='actions';const edit=document.createElement('button');edit.className='small';edit.textContent='Editar';edit.onclick=()=>openAbility(i);const remove=document.createElement('button');remove.className='small danger';remove.textContent='Excluir';remove.onclick=()=>deleteAbility(i,remove);actions.append(edit,remove);card.append(title,desc,dice,actions);list.append(card)})
+}
+function openAbility(index=null){if(abilityBusy||!ready||!currentChar())return;abilityOwner=current;abilityEdit=index;const a=normalizeAbilities(currentChar().abilityCards)[index];el('abilityTitle').textContent=a?'Editar habilidade':'Adicionar habilidade';set('abilityName',a?.name||'');set('abilityDescription',a?.description||'');set('abilityDice',a?.dice||'');el('abilityModal').classList.add('show');el('abilityName').focus()}
+function closeAbility(){if(!abilityBusy)el('abilityModal').classList.remove('show')}
+async function saveAbility(e){e.preventDefault();if(abilityBusy||!ready||current!==abilityOwner)return;const c=currentChar(),name=el('abilityName').value.trim();if(!c||!name)return;const items=normalizeAbilities(c.abilityCards),previous=c.abilityCards;const a={id:items[abilityEdit]?.id||uid(),name,description:el('abilityDescription').value.trim(),dice:el('abilityDice').value.trim()};if(abilityEdit===null)items.push(a);else items[abilityEdit]=a;abilityBusy=true;el('saveAbility').disabled=true;el('cancelAbility').disabled=true;clearTimeout(editTimer);collect();c.abilityCards=items;try{await persist(c);if(current===c.id)renderAbilities(c);el('abilityModal').classList.remove('show');toast('Habilidade salva na nuvem.')}catch{c.abilityCards=previous||[];if(current===c.id)renderAbilities(c);toast('Não foi possível salvar. Tente novamente.')}finally{abilityBusy=false;el('saveAbility').disabled=false;el('cancelAbility').disabled=false}}
+async function deleteAbility(index,button){if(abilityBusy||!ready)return;const c=currentChar();if(!c||!confirm('Excluir esta habilidade?'))return;const previous=c.abilityCards,items=normalizeAbilities(previous);items.splice(index,1);abilityBusy=true;button.disabled=true;clearTimeout(editTimer);collect();c.abilityCards=items;try{await persist(c);toast('Habilidade excluída.')}catch{c.abilityCards=previous;toast('Não foi possível excluir.')}finally{abilityBusy=false;if(current===c.id)renderAbilities(c)}}
+el('addAbility').onclick=()=>openAbility();el('cancelAbility').onclick=closeAbility;el('abilityForm').onsubmit=saveAbility;
+
+el('saveProfile').onclick=registerProfile;
+el('retryBtn').onclick=startup;
+// Sem trocar de conta anonimamente: o UID persistido no navegador determina a identidade.
+onAuthStateChanged(auth,user=>{if(ready&&user&&playerUid&&user.uid!==playerUid){ready=false;gate('Identidade alterada','Recarregue para acessar os dados da nova sessão.','error')}});
+renderList();startup();
+</script>
+</body>
+</html>
